@@ -1,0 +1,6 @@
+name,year,km_driven,fuel,seller_type,transmission,owner,mileage,engine,max_power,torque,seats
+Maruti Swift Dzire VDI,2014,145500,Diesel,Individual,Manual,First Owner,23.4 kmpl,1248 CC,74 bhp,190Nm@ 2000rpm,5
+Hyundai i20 Magna,2016,35000,Petrol,Dealer,Manual,First Owner,18.6 kmpl,1197 CC,82 bhp,114Nm@ 4000rpm,5
+Honda City 1.5 V MT,2015,50000,Petrol,Individual,Manual,Second Owner,17.8 kmpl,1497 CC,117.3 bhp,146Nm@ 4800rpm,5
+Toyota Innova 2.5 VX,2017,80000,Diesel,Dealer,Manual,First Owner,10.2 kmpl,2494 CC,100.6 bhp,200Nm@ 1800rpm,7
+Mahindra XUV500 W8,2018,25000,Diesel,Trustmark Dealer,Automatic,First Owner,13.9 kmpl,2179 CC,138.8 bhp,330Nm@ 1600rpm,7

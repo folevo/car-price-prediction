@@ -1,0 +1,11 @@
+numpy<2.4
+pandas
+scipy
+matplotlib
+seaborn
+scikit-learn
+phik
+ydata-profiling
+ipywidgets
+streamlit
+setuptools<81
