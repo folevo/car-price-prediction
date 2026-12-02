@@ -5,6 +5,12 @@ import pickle
 import matplotlib.pyplot as plt
 import seaborn as sns
 from io import StringIO
+import warnings
+
+# Настройка для Python 3.11
+warnings.filterwarnings('ignore')
+plt.style.use('default')
+plt.rcParams['figure.max_open_warning'] = 50
 
 # Настройка страницы
 st.set_page_config(
@@ -301,21 +307,23 @@ if page == "📊 EDA и визуализация":
         
         with col1:
             fig, ax = plt.subplots(figsize=(10, 6))
-            df_processed['selling_price'].hist(bins=50, edgecolor='black', ax=ax)
+            ax.hist(df_processed['selling_price'], bins=50, edgecolor='black')
             ax.set_xlabel('Цена продажи (₹)', fontsize=12)
             ax.set_ylabel('Частота', fontsize=12)
             ax.set_title('Распределение цены (оригинальное)', fontsize=14)
             ax.grid(alpha=0.3)
             st.pyplot(fig)
+            plt.close()
         
         with col2:
             fig, ax = plt.subplots(figsize=(10, 6))
-            np.log1p(df_processed['selling_price']).hist(bins=50, edgecolor='black', ax=ax)
+            ax.hist(np.log1p(df_processed['selling_price']), bins=50, edgecolor='black', color='green')
             ax.set_xlabel('log(Цена продажи + 1)', fontsize=12)
             ax.set_ylabel('Частота', fontsize=12)
             ax.set_title('Распределение цены (логарифмическое)', fontsize=14)
             ax.grid(alpha=0.3)
             st.pyplot(fig)
+            plt.close()
         
         st.markdown("---")
         
@@ -332,14 +340,15 @@ if page == "📊 EDA и визуализация":
         
         for idx, feature in enumerate(numeric_features):
             if idx < len(axes):
-                df_processed[feature].hist(bins=30, edgecolor='black', ax=axes[idx])
+                axes[idx].hist(df_processed[feature], bins=30, edgecolor='black')
                 axes[idx].set_title(f'Распределение: {feature}', fontsize=12)
                 axes[idx].set_xlabel(feature, fontsize=10)
                 axes[idx].set_ylabel('Частота', fontsize=10)
                 axes[idx].grid(alpha=0.3)
-        
+
         plt.tight_layout()
         st.pyplot(fig)
+        plt.close()
         
         st.markdown("---")
         
@@ -359,6 +368,7 @@ if page == "📊 EDA и визуализация":
                        center=0, square=True, linewidths=1, ax=ax)
             ax.set_title('Корреляционная матрица признаков', fontsize=14, pad=20)
             st.pyplot(fig)
+            plt.close()
             
             # Топ корреляций с ценой
             if 'selling_price' in df_processed.columns:
@@ -374,11 +384,11 @@ if page == "📊 EDA и визуализация":
                     ax.set_title('Топ-5 признаков по корреляции с ценой', fontsize=14)
                     ax.grid(axis='x', alpha=0.3)
                     st.pyplot(fig)
+                    plt.close()
                 
                 with col2:
                     st.dataframe(
-                        price_corr.head(5).to_frame('Корреляция').style.format('{:.3f}'),
-                        use_container_width=True
+                        price_corr.head(5).to_frame('Корреляция').style.format('{:.3f}')
                     )
         
         st.markdown("---")
@@ -403,6 +413,7 @@ if page == "📊 EDA и визуализация":
                     ax.grid(axis='y', alpha=0.3)
                     plt.xticks(rotation=45, ha='right')
                     st.pyplot(fig)
+                    plt.close()
         
         st.markdown("---")
         
@@ -421,6 +432,7 @@ if page == "📊 EDA и визуализация":
                 ax.set_title('Цена vs Год выпуска', fontsize=14)
                 ax.grid(alpha=0.3)
                 st.pyplot(fig)
+                plt.close()
         
         with col2:
             if 'km_driven' in df_processed.columns and 'selling_price' in df_processed.columns:
@@ -432,11 +444,12 @@ if page == "📊 EDA и визуализация":
                 ax.set_title('Цена vs Пробег', fontsize=14)
                 ax.grid(alpha=0.3)
                 st.pyplot(fig)
+                plt.close()
         
         # Дополнительная статистика
         st.markdown("---")
         st.subheader("📋 Описательная статистика")
-        st.dataframe(df_processed.describe().T.style.format('{:.2f}'), use_container_width=True)
+        st.dataframe(df_processed.describe().T.style.format('{:.2f}'))
 
 # Страница 2: Предсказание цены
 elif page == "🔮 Предсказание цены":
@@ -531,7 +544,7 @@ elif page == "🔮 Предсказание цены":
                     'torque': ['190Nm@ 2000rpm', '114Nm@ 4000rpm'],
                     'seats': [5, 5]
                 })
-                st.dataframe(example_df, use_container_width=True)
+                st.dataframe(example_df)
             
             uploaded_file = st.file_uploader("Выберите CSV файл", type=['csv'])
             
@@ -544,7 +557,7 @@ elif page == "🔮 Предсказание цены":
                     
                     # Показать первые строки
                     with st.expander("👀 Показать загруженные данные"):
-                        st.dataframe(input_df.head(10), use_container_width=True)
+                        st.dataframe(input_df.head(10))
                     
                     if st.button("🚀 Предсказать цены", type="primary"):
                         with st.spinner("Вычисление предсказаний..."):
@@ -569,8 +582,7 @@ elif page == "🔮 Предсказание цены":
                             # Показать результаты
                             st.subheader("📊 Результаты предсказаний")
                             st.dataframe(
-                                result_df.style.format({'predicted_price': '₹{:,.0f}'}),
-                                use_container_width=True
+                                result_df.style.format({'predicted_price': '₹{:,.0f}'})
                             )
                             
                             # Скачать результаты
@@ -591,6 +603,7 @@ elif page == "🔮 Предсказание цены":
                             ax.set_title('Распределение предсказанных цен', fontsize=14)
                             ax.grid(alpha=0.3)
                             st.pyplot(fig)
+                            plt.close()
                 
                 except Exception as e:
                     st.error(f"Ошибка при чтении файла: {e}")
@@ -686,6 +699,7 @@ elif page == "⚖️ Веса модели":
                 ax.grid(axis='x', alpha=0.3)
                 plt.tight_layout()
                 st.pyplot(fig)
+                plt.close()
                 
                 # Легенда
                 col1, col2 = st.columns(2)
@@ -715,7 +729,6 @@ elif page == "⚖️ Веса модели":
                     .style.format({'Coefficient': '{:.4f}', 'Abs_Coefficient': '{:.4f}'})
                     .background_gradient(subset=['Coefficient'], cmap='RdYlGn', vmin=-filtered_coef['Coefficient'].abs().max(), 
                                        vmax=filtered_coef['Coefficient'].abs().max()),
-                    use_container_width=True,
                     height=400
                 )
                 
@@ -749,6 +762,7 @@ elif page == "⚖️ Веса модели":
                     ax.legend()
                     ax.grid(alpha=0.3)
                     st.pyplot(fig)
+                    plt.close()
                 
                 with col2:
                     fig, ax = plt.subplots(figsize=(10, 6))
@@ -758,6 +772,7 @@ elif page == "⚖️ Веса модели":
                     ax.set_title('Распределение абсолютных значений', fontsize=14)
                     ax.grid(alpha=0.3)
                     st.pyplot(fig)
+                    plt.close()
                 
                 # Скачать коэффициенты
                 st.markdown("---")
